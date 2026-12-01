@@ -1,12 +1,10 @@
 # Public course catalogue showcase block
 
-`block_catalogo_publico` embeds the public discovery surface supplied by
-`local_catalogo_publico`. It contains no course queries, filters, templates,
-or theme-specific styling rules of its own.
+block_catalogo_publico incorpora a superfície de descoberta pública fornecida por local_catalogo_publico. 
+Ele não contém consultas de curso, filtros, modelos ou regras próprias de estilo específicas do tema.
 
-Install `local_catalogo_publico` first, then add this block to the site home
-page's catalogue region.
+Instale primeiro o `local_catalogo_publico` e, em seguida, 
+adicione este bloco à região do catálogo da página inicial do site.
 
-For a scripted installation on the front page, run
-`php cli/add_to_frontpage.php` from this plugin directory as a Moodle site
-administrator.
+Para uma instalação automatizada na página inicial, execute `php cli/add_to_frontpage.php` 
+a partir do diretório deste plugin como administrador do site Moodle.
