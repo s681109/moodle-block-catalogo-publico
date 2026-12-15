@@ -5,8 +5,31 @@ defined('MOODLE_INTERNAL') || die();
 
 /** Block that embeds the reusable public catalogue showcase. */
 class block_catalogo_publico extends block_base {
+    /** Return the title managed in the block administration settings. */
+    private static function configured_title(): string {
+        return get_config('block_catalogo_publico', 'title') ?: get_string('pluginname', 'block_catalogo_publico');
+    }
+
     public function init(): void {
-        $this->title = get_string('pluginname', 'block_catalogo_publico');
+        $this->title = self::configured_title();
+    }
+
+    /** Refresh the global title after Moodle has loaded this block instance. */
+    public function specialization(): void {
+        $this->title = self::configured_title();
+    }
+
+    /** Hide the block header when disabled in its global configuration. */
+    public function hide_header(): bool {
+        global $PAGE;
+
+        // The header contains Moodle's native block action menu. Keep it available
+        // while editing so administrators can hide, configure, move, or delete it.
+        if ($PAGE->user_is_editing()) {
+            return false;
+        }
+        $showtitle = get_config('block_catalogo_publico', 'showtitle');
+        return $showtitle !== false && !$showtitle;
     }
 
     public function applicable_formats(): array {
@@ -14,7 +37,7 @@ class block_catalogo_publico extends block_base {
     }
 
     public function has_config(): bool {
-        return false;
+        return true;
     }
 
     public function get_content(): ?stdClass {
